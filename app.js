@@ -1,14 +1,38 @@
-const questions = [{ text: 'Which tag is a heading?', choices: ['h1', 'p', 'div'], answer: 0 }, { text: 'Which language styles a page?', choices: ['CSS', 'SQL', 'C++'], answer: 0 }, { text: 'How many days in a week?', choices: ['5', '7', '9'], answer: 1 }];
-let index = 0, score = 0, answered = false;
+const questions = [
+  {
+    text: 'Which tag is a heading?',
+    choices: ['h1', 'p', 'div'],
+    answer: 0
+  },
+  {
+    text: 'Which language styles a page?',
+    choices: ['CSS', 'SQL', 'C++'],
+    answer: 0
+  },
+  {
+    text: 'How many days in a week?',
+    choices: ['5', '7', '9'],
+    answer: 1
+  }
+];
+
+let index = 0;
+let score = 0;
+let answered = false;
+
 function render() {
-  document.getElementById('question').textContent = questions[index].text; document.getElementById('feedback').textContent = ''; answered = false; const answers = document.getElementById('answers');
+  document.getElementById('question').textContent = questions[index].text;
+  document.getElementById('feedback').textContent = '';
+  answered = false;
+
+  const answers = document.getElementById('answers');
   answers.innerHTML = '';
 
   questions[index].choices.forEach((choice, i) => {
     const button = document.createElement('button');
     button.textContent = choice;
 
-    button.onclick = () => {
+    button.addEventListener('click', () => {
       if (answered) return;
 
       answered = true;
@@ -19,29 +43,31 @@ function render() {
       } else {
         document.getElementById('feedback').textContent = 'Incorrect!';
       }
-    };
+    });
 
     answers.appendChild(button);
   });
 }
-document.getElementById('next').onclick = () => {
-  document.getElementById('next').onclick = () => {
-    if (!answered) {
-      document.getElementById('feedback').textContent =
-        'Please select an answer first.';
-      return;
-    }
 
-    if (index < questions.length - 1) {
-      index++;
-      render();
-    } else {
-      document.getElementById('question').textContent = 'Quiz Completed!';
-      document.getElementById('answers').innerHTML = '';
-      document.getElementById('feedback').textContent = '';
-      document.getElementById('score').textContent =
-        `Your score: ${score} out of 3`;
-      document.getElementById('next').disabled = true;
-    }
-  };
-}; render();
+document.getElementById('next').onclick = () => {
+  if (!answered) {
+    document.getElementById('feedback').textContent =
+      'Please select an answer first.';
+    return;
+  }
+
+  if (index < questions.length - 1) {
+    index++;
+    render();
+  } else {
+    document.getElementById('question').textContent = 'Quiz Completed!';
+    document.getElementById('answers').innerHTML = '';
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('score').textContent =
+      `Your score: ${score} out of 3`;
+    document.getElementById('next').textContent = 'Finished';
+    document.getElementById('next').disabled = true;
+  }
+};
+
+render();
